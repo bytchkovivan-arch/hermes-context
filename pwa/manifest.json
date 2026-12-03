@@ -1,0 +1,17 @@
+{
+  "name": "LifePet — заботься о герое",
+  "short_name": "LifePet",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f2ff",
+  "theme_color": "#7c5ce7",
+  "icons": [
+    {
+      "src": "./icons/lifepet.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

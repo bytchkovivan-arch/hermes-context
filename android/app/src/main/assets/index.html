@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7c5ce7"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="LifePet">
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+<title>LifePet — заботься о герое</title>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">LifePet</div><small id="daytime">День 1 · 08:00</small></div><button id="pauseBtn" class="secondary">Пауза</button></header>
+<section class="hero">
+<div class="spark">✦ ✧ ✦</div><div id="hero" class="heroEmoji">🧑</div>
+<div id="reaction" class="bubble">Привет! Давай начнём наш день</div>
+<div class="heroName" id="heroName">Мой герой</div>
+</section>
+<section class="panel">
+<div class="sectionTitle">Состояние героя <span>игровые показатели</span></div>
+<div class="meters">
+<div class="meter"><label>Энергия</label><div class="track"><i id="energyBar" class="fill purple"></i></div><b id="energyVal">75</b></div>
+<div class="meter"><label>Настроение</label><div class="track"><i id="moodBar" class="fill pink"></i></div><b id="moodVal">70</b></div>
+<div class="meter"><label>Сытость</label><div class="track"><i id="foodBar" class="fill orange"></i></div><b id="foodVal">65</b></div>
+<div class="meter"><label>Вода</label><div class="track"><i id="waterBar" class="fill blue"></i></div><b id="waterVal">75</b></div>
+<div class="meter"><label>Отдых</label><div class="track"><i id="restBar" class="fill green"></i></div><b id="restVal">70</b></div>
+</div>
+</section>
+<section class="panel">
+<div class="sectionTitle">Что будем делать?</div>
+<div id="actions" class="actions"></div>
+</section>
+<section class="panel">
+<div class="sectionTitle">Последние события <button id="clearEvents" class="link">Очистить</button></div>
+<div id="events" class="events"><p>🌤 Начался новый день!</p></div>
+</section>
+<footer>Все показатели — игровые условности, не медицинские данные.</footer>
+</div>
+<script src="app.js"></script>
+</body></html>

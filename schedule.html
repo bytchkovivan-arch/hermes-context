@@ -169,8 +169,12 @@ button#loginBtn:hover {background:#007e75;}
         const defaultStart = info.date ? info.date.getHours() + ':' + String(info.date.getMinutes()).padStart(2,'0') : '09:00';
         const startTime = prompt('Время начала (ЧЧ:ММ)', defaultStart);
         if (startTime === null) return;
-        const endTime = prompt('Время окончания (ЧЧ:ММ)', (parseInt(startTime.split(':')[0])+1)+':'+startTime.split(':')[1]);
+        const endTime = prompt('Время окончания (ЧЧ:ММ)', (parseInt(startTime.split(':')[0])+1)+:'+startTime.split(':')[1]);
         if (endTime === null) return;
+
+        // Ask about weekly recurrence
+        const recur = prompt('Повторяется ли событие каждую неделю?', 'Нет').trim().toLowerCase() === 'да' || 
+                          prompt('Повторяется ли событие каждую неделю?', 'Нет').trim().toLowerCase() === 'да' ? true : false);
 
         const dateStr = info.dateStr; // YYYY-MM-DD
         const startISO = dateStr + 'T' + startTime + ':00';
@@ -180,7 +184,7 @@ button#loginBtn:hover {background:#007e75;}
           title,
           start: startISO,
           end: endISO,
-          extendedProps: { owner: currentUser }
+          extendedProps: { owner: currentUser, recurrence: recur }
         });
         save(currentUser, window.cal.getEvents());
       },
