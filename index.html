@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7c5ce7"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="LifePet">
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+<title>LifePet — заботься о герое</title>
+</head>
+<body>
+<section id="startScreen" class="startScreen"><div class="startBrand">LifePet <span>Твоя история начинается здесь</span></div><div class="startCard"><h1>Создай своего героя</h1><p>Выбери персонажа, придумай имя и настрой образ. После подтверждения начнётся игровая жизнь.</p><section class="panel">
+<div class="sectionTitle">Кто твой герой?</div><div class="speciesPicker"><button data-species="human" class="species selected">🧑 <span>Человек</span></button><button data-species="dog" class="species">🐶 <span>Собака</span></button><button data-species="cat" class="species">🐱 <span>Кошка</span></button></div>
+</section>
+<div id="startPetNameWrap" class="startName"><label>Имя героя<input id="startHeroName" maxlength="24" placeholder="Мой герой"></label></div><section class="panel" id="creatorPanel">
+<div class="sectionTitle">Создание человека <span>настройка внешности</span></div>
+<p class="hint">Измени имя, образ и цвета. Настройки сохраняются в локальной игре и отображаются на персонаже.</p>
+<div class="creatorGrid">
+<label>Имя<input id="creatorName" maxlength="24" placeholder="Имя героя"></label>
+<label>Образ<select id="creatorGender"><option value="male">Мужской</option><option value="female">Женский</option><option value="neutral">Нейтральный</option></select></label>
+<label>Тон кожи<select id="creatorSkin"><option value="#f2c49c">Светлый</option><option value="#d99a72">Персиковый</option><option value="#b97851">Тёплый средний</option><option value="#8d573d">Тёмный</option><option value="#593a2c">Глубокий тёмный</option></select></label>
+<label>Причёска<select id="creatorHairStyle"><option value="classic">Классическая</option><option value="short">Короткая</option><option value="long">Длинная</option><option value="curly">Кудрявая</option></select></label>
+<label>Цвет волос<select id="creatorHair"><option value="#593d36">Каштановый</option><option value="#2d2524">Чёрный</option><option value="#bd874b">Русый</option><option value="#d6b36c">Блонд</option><option value="#a64e43">Рыжий</option><option value="#817b83">Седой</option></select></label>
+<label>Цвет глаз<select id="creatorEyes"><option value="#3b2b2a">Карий</option><option value="#477c9c">Голубой</option><option value="#5b8955">Зелёный</option><option value="#7c6342">Ореховый</option></select></label>
+<label>Одежда<select id="creatorClothes"><option value="#6b7fe0">Синяя</option><option value="#e06b87">Розовая</option><option value="#4b9b81">Зелёная</option><option value="#e0a44c">Оранжевая</option><option value="#51445f">Фиолетовая</option></select></label>
+<label>Комплекция<select id="creatorBuild"><option value="average">Обычная</option><option value="slim">Стройная</option><option value="sporty">Спортивная</option><option value="soft">Мягкая / округлая</option></select></label>
+</div><button id="applyCreator" class="primary creatorApply">✨ Применить образ</button><div id="creatorFeedback" class="hint">Сначала выбери человека, затем настрой его внешний вид.</div>
+</section><button id="startPetBtn" class="primary startBtn">Начать игру ✨</button><p class="hint">Показатели здоровья и развития — условные игровые механики.</p></div></section>
+<div class="app" id="gameApp">
+<header><div><div class="brand">LifePet</div><small id="daytime">День 1 · 08:00</small></div><button id="pauseBtn" class="secondary">Пауза</button></header>
+<section class="hero">
+<div class="heroTop"><span class="worldTag">LIFE WORLD</span><span class="spark">✦ ✧ ✦</span></div><div id="hero" class="heroArt anim-idle roomStage" aria-label="Игровой персонаж"><div class="roomBackdrop" aria-hidden="true"><div class="roomWindow"><i></i><i></i><i></i><i></i></div><div class="roomPlant">🌿</div><div class="roomFrame">✦</div><div class="roomFloor"></div></div><div class="sceneGlow"></div><div class="reactionFX" id="reactionFX">✨</div></div>
+<div id="reaction" class="bubble">Привет! Давай начнём наш день</div><div id="emotionBadge" class="emotionBadge">😊 Радостный настрой</div><div class="heroMoodLine" id="heroMoodLine">Герой чувствует себя хорошо</div>
+<div class="heroName" id="heroName">Мой герой</div><div class="heroSub" id="heroSub">Маленькие привычки — большая история</div>
+</section>
+
+<section class="panel">
+<div class="sectionTitle">Состояние героя <span>игровые показатели</span></div>
+<div class="meters">
+<div class="meter"><label>Энергия</label><div class="track"><i id="energyBar" class="fill purple"></i></div><b id="energyVal">75</b></div>
+<div class="meter"><label>Настроение</label><div class="track"><i id="moodBar" class="fill pink"></i></div><b id="moodVal">70</b></div>
+<div class="meter"><label>Сытость</label><div class="track"><i id="foodBar" class="fill orange"></i></div><b id="foodVal">65</b></div>
+<div class="meter"><label>Вода</label><div class="track"><i id="waterBar" class="fill blue"></i></div><b id="waterVal">75</b></div>
+<div class="meter"><label>Отдых</label><div class="track"><i id="restBar" class="fill green"></i></div><b id="restVal">70</b></div>
+<div class="meter"><label>Баланс питания</label><div class="track"><i id="nutritionBar" class="fill green"></i></div><b id="nutritionVal">65</b></div>
+<div class="meter"><label>Игровая форма</label><div class="track"><i id="bodyBar" class="fill purple"></i></div><b id="bodyVal">55</b></div>
+<p class="hint" id="bodyHint">Форма постепенно меняется от привычек героя.</p>
+</div>
+</section>
+<section class="panel"><div class="sectionTitle">Внешний вид героя <span id="lookState">Молодой образ · обычная комплекция</span></div><p class="hint" id="lookHint">Внешность постепенно отражает игровой режим.</p><div class="lookLegend"><span>🌿 Активность</span><span>🍽️ Питание</span><span>🕰️ Возраст</span></div></section>
+<section class="panel">
+<div class="sectionTitle">Возраст и развитие <span id="lifeStage">Начало пути</span></div><div class="growth"><div><b id="ageDays">0</b><small> игровых дней</small></div><div class="growthTrack"><i id="growthBar"></i></div><p id="growthText">Каждый день — маленький шаг в истории героя.</p></div></section>
+<section class="panel">
+<div class="sectionTitle">Привычки и характер <span>формируются игрой</span></div>
+<div class="traitsGrid"><div class="trait"><b id="careTrait">Заботливый</b><small>Уход</small><div class="miniTrack"><i id="careTraitBar"></i></div></div><div class="trait"><b id="playTrait">Любопытный</b><small>Активность</small><div class="miniTrack"><i id="playTraitBar"></i></div></div><div class="trait"><b id="restTrait">Спокойный</b><small>Отдых</small><div class="miniTrack"><i id="restTraitBar"></i></div></div></div>
+<p class="hint" id="habitHint">Действия постепенно формируют стиль жизни героя.</p><div class="personalityNote"><b id="personalityTitle">Характер раскрывается</b><p id="personalityText">Герой постепенно проявляет свои особенности.</p></div>
+</section>
+<section class="panel">
+<div class="sectionTitle">Вехи жизни <span>маленькие достижения</span></div><div id="milestones" class="milestones"><p>Первые шаги впереди!</p></div>
+</section>
+<section class="panel">
+<div class="sectionTitle">Что будем делать?</div>
+<div id="actions" class="actions"></div>
+</section>
+
+<section class="panel" id="humanLifePanel">
+<div class="sectionTitle">Жизнь человека <span>карьера · навыки · отношения</span></div>
+<p class="hint">Развивай героя через решения и балансируй работу, обучение, общение и восстановление.</p>
+<div class="lifeStats"><div><small>Карьера</small><b id="careerTier">Стажёр</b><span id="careerXP">0 опыта</span></div><div><small>Навык</small><b id="skillTier">Новичок</b><span id="skillXP">0 опыта</span></div><div><small>Отношения</small><b id="socialTier">Знакомства</b><span id="socialXP">0 опыта</span></div></div>
+<div class="lifeButtons"><button data-life="career">💼 Карьерный шанс</button><button data-life="skill">🧠 Развивать навык</button><button data-life="friend">🤝 Встреча с другом</button><button data-life="rest">🌿 Пауза и восстановление</button></div>
+<div class="lifeChoiceResult" id="lifeChoiceResult">Выбери действие — герой получит опыт и игровые последствия.</div><div id="lifeChoiceLog" class="events"></div>
+</section>
+<section class="panel" id="characterEffectsPanel"><div class="sectionTitle">Характер в действии <span>реакции и отношения</span></div><p class="hint">Игровые черты отражаются на настроении, взаимодействиях и небольших событиях. Это механика симулятора, не психологическая оценка.</p><div class="characterEffects"><div><b>🤝 Доверие</b><strong id="trustValue">50</strong><small>растёт от заботы и регулярного контакта</small><div class="traitTrack"><i id="trustBar" style="width:50%"></i></div></div><div><b>✨ Впечатления</b><strong id="noveltyValue">0</strong><small>новые действия открывают новые игровые реакции</small><div class="traitTrack"><i id="noveltyBar" style="width:0%"></i></div></div></div><div class="personalityNote"><b id="characterReactionTitle">Герой раскрывается</b><p id="characterReactionText">Повторяющиеся решения постепенно влияют на поведение героя.</p></div><div id="characterEventLog" class="characterLog">Первые реакции появятся после игровых действий.</div></section>
+<section class="panel" id="characterPanel"><div class="sectionTitle">Характер героя <span>формируется выбором</span></div><p class="hint">Игровые черты меняются постепенно. Повторяющиеся решения влияют на привычки и образ героя; это условная механика, а не психологическая оценка.</p><div id="characterTraits" class="characterTraits"></div><div class="personalityNote"><b id="characterArchetype">Характер раскрывается</b><p>Черты не фиксированы: герой может меняться, если игрок выбирает другой образ жизни.</p></div><div id="characterLog" class="characterLog"></div></section>
+<section class="panel" id="habitSystemPanel">
+<div class="sectionTitle">Хорошие и плохие привычки <span>долгосрочный прогресс</span></div>
+<p class="hint">Отмечай выбор героя. Привычки постепенно укрепляются или ослабевают и влияют на игровые показатели.</p>
+<div id="habitCards" class="habitCards"></div>
+<div class="habitButtons">
+<button data-habit="smoke">🚬 Закурить</button><button data-habit="stories">📱 Смотреть Stories</button><button data-habit="alcohol">🍷 Выпить алкоголь</button>
+<button data-habit="read">📚 Почитать</button><button data-habit="train">🏋️ Тренировка</button><button data-habit="sleepRoutine">🌙 Лечь вовремя</button>
+<button data-habit="resist">💪 Отказаться от вредной привычки</button>
+</div><p id="habitFeedback" class="habitFeedback">Выбор формирует привычки героя. Это игровая механика.</p>
+</section>
+<section class="panel" id="habitRecoveryPanel">
+<div class="sectionTitle">Изменение привычек <span>путь без давления</span></div>
+<p class="hint">Отмечай попытки отказаться от вредной привычки. Срыв не обнуляет прогресс: герой может продолжить путь.</p>
+<div id="recoveryCards" class="recoveryCards"></div>
+<div class="recoveryButtons"><button data-recovery="day">🌱 Ещё один день без вредной привычки</button><button data-recovery="slip">↩️ Срыв / вернулся к привычке</button></div>
+<div id="recoveryFeedback" class="recoveryFeedback">Прогресс отказа и достижения появятся здесь.</div>
+<div id="recoveryAchievements" class="recoveryAchievements"></div>
+</section>
+<section class="panel" id="biographyPanel"><div class="sectionTitle">Биография героя <span>путь · события · возраст</span></div><p class="hint">История складывается из игровых решений, достижений и этапов взросления.</p><div class="bioSummary"><div><small>Этап жизни</small><b id="bioStage">Начало пути</b></div><div><small>Прожито игровых дней</small><b id="bioAge">0</b></div><div><small>Главных событий</small><b id="bioCount">0</b></div></div><div class="bioMilestones" id="bioMilestones"></div><h3 class="bioHeading">Хронология жизни</h3><div id="bioTimeline" class="bioTimeline"><p>Первое событие появится после начала игры.</p></div></section>
+
+<section class="panel" id="dailyLoopPanel"><div class="sectionTitle">Ритм дня <span>баланс действий</span></div><p class="hint">Планируй день героя: питание, движение, работа и восстановление. Это игровой баланс, не медицинская рекомендация.</p><div class="dailyLoopGrid"><div><small>Действий</small><b id="loopActions">0</b></div><div><small>Уход</small><b id="loopCare">0</b></div><div><small>Активность</small><b id="loopMove">0</b></div><div><small>Отдых</small><b id="loopRest">0</b></div></div><div class="dailyLoopStatus" id="loopStatus">Начни день с небольших действий.</div><button id="endDayBtn" class="secondary">🌙 Подвести итоги дня</button><div id="loopReport" class="loopReport">Итоги появятся после первого игрового дня.</div></section>
+<section class="panel">
+<div class="sectionTitle">Последние события <button id="clearEvents" class="link">Очистить</button></div>
+<div id="events" class="events"><p>🌤 Начался новый день!</p></div>
+</section>
+<section class="panel"><div class="sectionTitle">Мир героя <span>локальная игра</span></div><div class="worldButtons"><button id="renameBtn" class="secondary">Имя героя</button><button id="resetBtn" class="secondary">Начать заново</button></div></section>
+<footer>Все показатели — игровые условности, не медицинские данные.</footer>
+</div>
+<script src="app.js"></script>
+</body></html>

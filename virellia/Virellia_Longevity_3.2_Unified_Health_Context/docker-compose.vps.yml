@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: virellia
+      POSTGRES_USER: virellia
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a strong POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks: [private]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U virellia -d virellia"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://virellia:${POSTGRES_PASSWORD}@db:5432/virellia
+      VIRELLIA_AI_BASE_URL: ${VIRELLIA_AI_BASE_URL:-}
+      VIRELLIA_AI_API_KEY: ${VIRELLIA_AI_API_KEY:-}
+      VIRELLIA_AI_MODEL: ${VIRELLIA_AI_MODEL:-}
+      VIRELLIA_AI_PROVIDER: ${VIRELLIA_AI_PROVIDER:-}
+      APP_ENV: production
+    expose: ["8000"]
+    networks: [private, proxy]
+    depends_on:
+      db:
+        condition: service_healthy
+
+networks:
+  private:
+    internal: true
+  proxy:
+    external: true
+    name: virellia_proxy
+
+volumes:
+  postgres_data:
