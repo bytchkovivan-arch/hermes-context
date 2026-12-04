@@ -289,3 +289,44 @@ footer{padding-bottom:10px}
 /* LifePet 4.19 character consequences */
 .characterEffects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.characterEffects>div{background:var(--panel2,#f4f0ff);border-radius:14px;padding:12px}.characterEffects b,.characterEffects strong{display:block}.characterEffects strong{font-size:1.35rem;margin:5px 0}.characterEffects small{display:block;opacity:.72;min-height:30px}.characterEffects .traitTrack{height:7px;background:#d8d1e8;border-radius:9px;overflow:hidden;margin-top:8px}.characterEffects .traitTrack i{display:block;height:100%;background:linear-gradient(90deg,#7c6ce0,#5bbda6);border-radius:9px}.characterEvent{padding:9px 0;border-bottom:1px solid #e8e2f1;font-size:.92rem}
 @media(max-width:420px){.characterEffects{grid-template-columns:1fr}}
+
+
+/* LifePet Visual 5.1 — premium concept pass */
+:root{--lp-ink:#302747;--lp-violet:#7c5ce7;--lp-pink:#ff8db7;--lp-mint:#8bd8c2}
+body{background:radial-gradient(ellipse at 10% 0%,#fff5fb 0,transparent 42%),radial-gradient(ellipse at 100% 10%,#eeeaff 0,transparent 38%),#f7f5fc;color:var(--lp-ink)}
+.startScreen{background:linear-gradient(145deg,#f9e9ff 0%,#e9eaff 44%,#e5f8f2 100%);padding:22px 14px 40px}
+.startBrand{font-size:clamp(28px,6vw,42px);font-weight:950;letter-spacing:-1.5px;color:#4d3a80;text-shadow:0 3px 0 #fff8}
+.startBrand span{display:block;font-size:12px;letter-spacing:.2px;font-weight:650;margin-top:3px;color:#786a99}
+.startCard{max-width:760px;margin:20px auto;background:#ffffffd9;border:1px solid #fff;border-radius:30px;box-shadow:0 24px 70px #6552a31b;padding:clamp(16px,4vw,30px);backdrop-filter:blur(16px)}
+.startCard h1{font-size:clamp(25px,5vw,36px);line-height:1.12;letter-spacing:-1px;margin:5px 0 8px;color:#34234e}
+.startCard>p{color:#786b8d;line-height:1.5}
+.speciesPicker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.species{border:1px solid #e8def6!important;background:linear-gradient(180deg,#fff,#faf6ff)!important;border-radius:20px!important;padding:14px 6px!important;display:flex;flex-direction:column;gap:8px;align-items:center;font-size:clamp(22px,6vw,34px);box-shadow:0 5px 16px #4730640b;transition:.18s transform,.18s box-shadow}
+.species span{font-size:13px;font-weight:800;color:#5e4d7b}
+.species.selected{border:2px solid #9576ed!important;background:linear-gradient(180deg,#f2eaff,#fff)!important;box-shadow:0 9px 22px #8a64d52a;transform:translateY(-3px)}
+.panel{border:1px solid #eee8f7;box-shadow:0 8px 26px #4730640b;border-radius:22px;background:#fff}
+.primary{background:linear-gradient(135deg,#8866ee,#bd72d6)!important;box-shadow:0 9px 22px #9a6de52f;border-radius:16px!important;font-weight:850}
+.secondary{border-radius:14px!important;background:#f2edfc!important;color:#6b55a2!important;border:1px solid #e5dcf5!important}
+.creatorGrid{gap:12px}
+.creatorGrid label,.startName label{font-size:12px;color:#79688f;font-weight:750}
+input,select{border-radius:12px!important;border:1px solid #e8def4!important;background:#fff!important;padding:12px!important;color:#44365f!important}
+.app{max-width:760px}
+header{background:#ffffffc9;border:1px solid #fff;border-radius:18px;padding:12px 16px;box-shadow:0 7px 22px #4730640b;backdrop-filter:blur(12px)}
+.brand{font-size:25px;font-weight:950;letter-spacing:-1px;color:#6248a2}
+.hero{border-radius:28px!important;background:linear-gradient(155deg,#d9e8ff,#f2e4ff 53%,#dff8ef)!important;border:1px solid #fff!important;box-shadow:0 15px 40px #6c56a21c;overflow:hidden}
+.heroArt{filter:drop-shadow(0 10px 12px #59477720)}
+.roomBackdrop{background:linear-gradient(180deg,#f2eaff 0%,#e8f4ff 65%,#d8c7b9 65%,#d8c7b9 100%)!important;border-radius:24px;overflow:hidden}
+.roomWindow{border:8px solid #fff9;border-radius:14px;box-shadow:0 8px 20px #6552a321}
+.roomPlant{filter:drop-shadow(0 4px 4px #335c4420)}
+.heroName{font-weight:950;letter-spacing:-.7px;color:#3e2e5e}
+.bubble{border:1px solid #e8def8!important;background:#fff!important;border-radius:18px!important;box-shadow:0 5px 18px #49326a10}
+.emotionBadge{background:#fff8;border:1px solid #fff;border-radius:999px;color:#5d4b8b}
+.track,.miniTrack,.growthTrack{background:#eee9f6!important;border-radius:999px;overflow:hidden}
+.fill{border-radius:999px}
+.actions button{border:1px solid #e9e1f4!important;background:linear-gradient(180deg,#fff,#faf7ff)!important;border-radius:17px!important;box-shadow:0 5px 15px #513b6c0a;transition:transform .15s}
+.actions button:active{transform:scale(.97)}
+.milestones,.events,.lifeStats,.worldButtons{border-radius:16px}
+.sectionTitle{color:#493565;font-weight:900}
+.sectionTitle span{color:#9a8bb0;font-weight:650}
+footer{color:#8b7b9d}
+@media(min-width:700px){.hero{padding:24px}.roomStage{min-height:290px}.startCard{padding:30px}.species{min-height:112px}}
