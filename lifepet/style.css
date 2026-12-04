@@ -1,0 +1,332 @@
+*{box-sizing:border-box}body{margin:0;background:#f4f1fb;color:#29233c;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.app{max-width:560px;margin:auto;padding:16px 14px calc(22px + env(safe-area-inset-bottom))}header{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 14px}.brand{font-size:27px;font-weight:900;letter-spacing:-1px;color:#6b4bd8}small{color:#77718b;font-size:13px}.hero{position:relative;background:radial-gradient(circle at 50% 30%,#fff7ff 0,#e5d9ff 38%,#b8a8f4 100%);border-radius:28px;padding:15px 16px 20px;text-align:center;overflow:hidden;box-shadow:0 12px 28px #6b4bd822;min-height:290px}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:#fff7;filter:blur(1px)}.hero:before{width:120px;height:120px;left:-30px;top:50px}.hero:after{width:90px;height:90px;right:-20px;top:115px}.heroTop{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}.worldTag{font-size:10px;font-weight:900;letter-spacing:2px;color:#7057b8;background:#ffffff90;padding:7px 10px;border-radius:20px}.spark{font-size:19px;color:#fff;letter-spacing:10px}.heroArt{height:190px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}.heroArt svg{height:190px;width:210px;filter:drop-shadow(0 10px 8px #7257a333);animation:float 3s ease-in-out infinite}.bubble{position:relative;z-index:2;display:inline-block;background:white;border-radius:18px;padding:9px 14px;font-size:13px;max-width:90%;box-shadow:0 3px 12px #60428a18}.heroName{font-weight:900;font-size:19px;margin-top:12px}.heroSub{font-size:11px;color:#78699b;margin-top:4px}.panel{background:white;border-radius:22px;margin-top:14px;padding:17px 16px;box-shadow:0 5px 18px #3d2c6810}.sectionTitle{font-weight:800;margin-bottom:15px;display:flex;align-items:center;justify-content:space-between}.sectionTitle span{font-size:11px;color:#9a94aa;font-weight:500}.speciesPicker{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.species{border:1.5px solid #eee9f8;background:#faf9ff;border-radius:15px;padding:11px 5px;color:#5e527d;font-size:21px}.species span{display:block;font-size:11px;font-weight:700;margin-top:5px}.species.selected{border-color:#8768e8;background:#eee8ff;color:#5e43b5;box-shadow:0 3px 10px #8768e822}.meters{display:grid;gap:12px}.meter{display:grid;grid-template-columns:78px 1fr 28px;gap:8px;align-items:center;font-size:12px}.meter label{color:#6e6882}.meter b{text-align:right;font-size:12px}.track{height:9px;background:#eeeaf6;border-radius:9px;overflow:hidden}.fill{display:block;height:100%;width:50%;border-radius:9px;transition:width .25s}.purple{background:#8062e8}.pink{background:#ee78b5}.orange{background:#f5a64d}.blue{background:#65b5e8}.green{background:#68c49a}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.action{border:0;border-radius:17px;background:#f2efff;padding:13px 5px;color:#45366e;font-weight:700;min-height:84px;font-size:13px}.action:active{transform:scale(.97)}.action .emoji{display:block;font-size:27px;margin-bottom:7px}.secondary{border:0;background:#eee9ff;color:#5d43b3;border-radius:13px;padding:10px 14px;font-weight:700}.link{border:0;background:none;color:#8878c7;font-size:12px}.events{font-size:13px;color:#716b83}.events p{margin:8px 0;padding:9px 11px;background:#f8f6fc;border-radius:12px}.worldButtons{display:flex;gap:10px;flex-wrap:wrap}footer{text-align:center;color:#9b95aa;font-size:10px;padding:18px 5px 4px}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@media(min-width:480px){.heroArt svg{height:205px;width:225px}}
+
+.growth{background:linear-gradient(110deg,#f7f3ff,#fff6fb);padding:13px;border-radius:16px}.growth>div:first-child{display:flex;align-items:baseline;gap:6px}.growth b{font-size:23px;color:#6b4bd8}.growth small{font-size:11px}.growthTrack{height:8px;background:#e8e1f6;border-radius:8px;margin:10px 0;overflow:hidden}.growthTrack i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6be8,#ee85bb);border-radius:8px;transition:width .3s}.growth p{font-size:12px;color:#756b8b;margin:0}.dailySummary{font-size:13px;line-height:1.55;background:#f8f6fc;border-radius:14px;padding:12px;color:#625879}
+
+.traitsGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.trait{background:#f7f4ff;border-radius:14px;padding:12px 10px}.trait b{display:block;font-size:13px;color:#51417f}.trait small{display:block;color:#8b83a2;font-size:11px;margin:6px 0}.miniTrack{height:6px;background:#e6e0f3;border-radius:8px;overflow:hidden}.miniTrack i{display:block;width:25%;height:100%;background:linear-gradient(90deg,#8b68e8,#c18cf3);border-radius:8px}.hint{font-size:12px;color:#817a95;margin:12px 2px 0;line-height:1.45}.milestones{display:grid;gap:8px}.milestone{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#f8f6fc;font-size:13px}.milestone.done{background:#eef9f1}.milestone .mark{font-size:20px}.heroArt svg{transition:filter .4s,transform .4s}.heroArt.senior svg{filter:saturate(.78)}.heroArt.tired svg{transform:translateY(3px) scale(.98)}
+
+/* LifePet 2.8: subtle game-only visual evolution */
+.heroArt.fit svg{transform:scaleX(.94) scaleY(1.015);filter:drop-shadow(0 10px 8px #7257a333) saturate(1.08)}
+.heroArt.soft svg{transform:scaleX(1.075) scaleY(.985);filter:drop-shadow(0 10px 8px #7257a333) saturate(.9)}
+.heroArt.aged svg{filter:drop-shadow(0 10px 8px #7257a333) saturate(.68) sepia(.06)}
+.heroArt.senior.aged svg{opacity:.94}
+.lookLegend{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.lookLegend span{background:#f3efff;color:#6b5b91;border-radius:20px;padding:7px 10px;font-size:11px;font-weight:700}
+
+
+/* LifePet 2.9: action-driven character animation */
+.heroArt.anim-idle svg{animation:float 3s ease-in-out infinite}
+.heroArt.anim-meal svg,.heroArt.anim-mealHealthy svg,.heroArt.anim-mealFast svg{animation:happyBite .65s ease-in-out 2}
+.heroArt.anim-drink svg{animation:happyBite .5s ease-in-out 2}
+.heroArt.anim-sleep svg{animation:nap 2.2s ease-in-out infinite;filter:saturate(.72)}
+.heroArt.anim-exercise svg,.heroArt.anim-walk svg{animation:moveBounce .45s ease-in-out 4}
+.heroArt.anim-play svg,.heroArt.anim-party svg{animation:joyJump .55s ease-in-out 3}
+.heroArt.anim-relax svg{animation:calmFloat 2s ease-in-out 2}
+.heroArt.anim-work svg{animation:workLean .7s ease-in-out 3}
+@keyframes happyBite{0%,100%{transform:translateY(0) scale(1)}45%{transform:translateY(-7px) scale(1.025)}}
+@keyframes nap{0%,100%{transform:translateY(3px) scale(.98)}50%{transform:translateY(7px) scale(.96)}}
+@keyframes moveBounce{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(-2deg)}}
+@keyframes joyJump{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-13px) rotate(3deg)}70%{transform:translateY(-3px) rotate(-3deg)}}
+@keyframes calmFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.01)}}
+@keyframes workLean{0%,100%{transform:translateY(0)}50%{transform:translateY(3px) scale(.99)}}
+@media(prefers-reduced-motion:reduce){.heroArt svg{animation:none!important;transition:none!important}}
+
+
+/* LifePet 3.0: emotional state and personality feedback */
+.emotionBadge{display:inline-flex;align-items:center;margin:8px auto 4px;padding:8px 13px;border-radius:20px;font-size:12px;font-weight:800;background:#f2effa;color:#66528d}
+.emotionBadge.positive{background:#e9f8ee;color:#28784b}.emotionBadge.low{background:#fff0f0;color:#9b4e59}.emotionBadge.neutral{background:#f1f3ff;color:#5d68a2}
+.personalityNote{margin-top:12px;padding:12px;border-radius:14px;background:linear-gradient(110deg,#f7f3ff,#fff6fb)}.personalityNote b{font-size:13px;color:#614b92}.personalityNote p{font-size:12px;line-height:1.45;color:#81758f;margin:6px 0 0}
+
+/* 3.7 Life events choices */
+.lifeChoiceCard{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:linear-gradient(120deg,#f1eaff,#fff4f7);margin:12px 0}
+.lifeChoiceIcon{font-size:36px}.lifeChoiceCard b{font-size:14px;color:#4f3d76}.lifeChoiceCard p{font-size:12px;color:#897a9f;line-height:1.45;margin:5px 0 0}
+.lifeChoiceButtons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.lifeChoiceButtons button{border:0;border-radius:12px;padding:12px 8px;background:#eee7ff;color:#51417f;font-size:12px;font-weight:700;cursor:pointer}
+.lifeChoiceResult{margin:12px 0;padding:12px;border-radius:12px;background:#fff8e9;color:#76603e;font-size:12px;line-height:1.5}
+.lifeChoiceLog{padding:12px;background:#f8f6fc;border-radius:14px;font-size:12px;color:#65547f}.lifeChoiceLog p{padding:9px 0;border-bottom:1px solid #e8e1f3;line-height:1.5}.lifeChoiceLog small{color:#a094b8}
+
+/* LifePet 3.8 habit tracker */
+.habitCards{display:grid;gap:10px}.habitCard{padding:12px;border-radius:15px;background:#f8f6fc}.habitCard.good{background:#eff9f2}.habitCard.bad{background:#fff3f1}.habitCardTop{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;color:#554573}.habitCardTop b{font-size:12px}.habitTrack{height:7px;background:#e6e1ef;border-radius:8px;overflow:hidden;margin:9px 0 6px}.habitTrack i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#8b68e8,#c18cf3)}.habitCard.bad .habitTrack i{background:linear-gradient(90deg,#e58d8d,#f2b26c)}.habitCard small{font-size:10px;color:#8a819d}.habitCard p{font-size:11px;line-height:1.4;color:#766c89;margin:7px 0 0}.habitButtons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.habitButtons button{border:0;border-radius:12px;padding:12px 8px;background:#eee7ff;color:#51417f;font-size:12px;font-weight:700}.habitButtons button:last-child{grid-column:1/-1;background:#eaf7ee;color:#36744d}.habitFeedback{font-size:12px;line-height:1.45;color:#786b92;background:#f8f6fc;padding:11px;border-radius:12px;margin:12px 0 0}
+
+/* LifePet 3.9 habit change journey */
+.recoveryCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.recoveryStat{padding:12px 7px;text-align:center;border-radius:14px;background:#f1edfc}.recoveryStat b{display:block;font-size:23px;color:#604c91}.recoveryStat small{display:block;font-size:10px;line-height:1.35;color:#87799e}.recoveryButtons{display:grid;gap:8px}.recoveryButtons button{border:0;border-radius:12px;padding:12px;background:#eaf7ee;color:#36744d;font-weight:700;font-size:12px}.recoveryButtons button+button{background:#fff3e9;color:#956c45}.recoveryFeedback{margin:10px 0;padding:12px;border-radius:12px;background:#f8f6fc;color:#786b92;font-size:12px;line-height:1.45}.recoveryAchievements{display:flex;flex-wrap:wrap;gap:6px}.recoveryBadge{font-size:10px;padding:7px 9px;border-radius:20px;background:#eeeaf4;color:#968ba8}.recoveryBadge.unlocked{background:#e5f6e9;color:#36744d;font-weight:800}
+
+.lifeStats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.lifeStats>div{background:#f5f1ff;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px}.lifeStats small,.lifeStats span{font-size:11px;color:#786d8b}.lifeStats b{font-size:14px}.lifeButtons{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.lifeChoiceResult{margin:12px 0;padding:12px;border-radius:12px;background:#f7f5fc;font-size:13px;line-height:1.45}
+
+.bioSummary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.bioSummary>div,.bioMark{background:#f5f1ff;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:4px}.bioSummary small,.bioMark small,.bioEntry small{color:#777;font-size:11px}.bioSummary b{font-size:13px}.bioMilestones{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bioMark span{font-size:20px}.bioMark b{font-size:11px}.bioMark.done{background:#e5f7e9;border:1px solid #b9e5c4}.bioHeading{font-size:14px;margin:18px 0 8px}.bioTimeline{display:flex;flex-direction:column;gap:8px}.bioEntry{display:flex;gap:10px;background:#faf9fd;padding:10px;border-radius:12px}.bioEntry>span{font-size:22px}.bioEntry b{font-size:13px}.bioEntry p{font-size:12px;margin:5px 0 0;color:#555}
+
+.dailyLoopGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.dailyLoopGrid>div{background:#f2efff;border-radius:14px;padding:12px 8px;text-align:center}.dailyLoopGrid small{display:block;color:#766b91;font-size:11px}.dailyLoopGrid b{display:block;font-size:22px;color:#5d43b7;margin-top:4px}.dailyLoopStatus{padding:12px;border-radius:12px;background:#f8f5ff;color:#55477b;font-size:13px;margin:10px 0}.loopReport{padding:12px;border-left:3px solid #7c5ce7;background:#faf9ff;border-radius:8px;margin-top:10px;font-size:13px;line-height:1.5}
+
+
+/* LifePet 4.3: enhanced scene mood, reaction effects and idle micro-animation */
+.hero{transition:background .5s ease}.heroArt{position:relative;z-index:1;min-height:210px;display:flex;align-items:center;justify-content:center}.heroArt svg{position:relative;z-index:2;filter:drop-shadow(0 10px 8px #7257a333)}.sceneGlow{position:absolute;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#fff9 0,#fff2 45%,transparent 70%);left:50%;top:50%;transform:translate(-50%,-48%);z-index:0;pointer-events:none}.reactionFX{position:absolute;right:calc(50% - 100px);top:22px;z-index:3;font-size:26px;filter:drop-shadow(0 4px 5px #5d438833);animation:reactionPop 1.8s ease-in-out infinite}.heroMoodLine{font-size:11px;color:#78669c;margin:0 0 7px;min-height:14px}.hero.mood-happy{background:radial-gradient(circle at 50% 30%,#fffef1 0,#f6e5ff 40%,#c9b8ff 100%)}.hero.mood-calm{background:radial-gradient(circle at 50% 30%,#faffff 0,#e4edff 40%,#b9c9f4 100%)}.hero.mood-low{background:radial-gradient(circle at 50% 30%,#fff9f5 0,#f4e4f0 40%,#c9b8df 100%)}.hero.mood-support{background:radial-gradient(circle at 50% 30%,#fff9ff 0,#f0e2ff 40%,#c4b0e8 100%)}.heroArt.anim-idle svg{animation:gentleBreath 3.2s ease-in-out infinite}.heroArt.anim-idle svg ellipse:nth-of-type(2){transform-origin:center;animation:softBlink 5.2s infinite}.heroArt.anim-idle svg path[stroke-linecap="round"]{transition:stroke .25s}.heroArt.anim-sleep .reactionFX{animation:zzzFloat 2.4s ease-in-out infinite}.heroArt.anim-exercise .reactionFX,.heroArt.anim-play .reactionFX{animation:reactionPop .45s ease-in-out infinite}.heroArt.anim-work .reactionFX{animation:slowPulse 1.2s ease-in-out infinite}@keyframes gentleBreath{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-2px) scale(1.012)}}@keyframes softBlink{0%,43%,46%,100%{opacity:1}44%,45%{opacity:.25}}@keyframes reactionPop{0%,100%{transform:translateY(0) scale(1);opacity:.85}50%{transform:translateY(-8px) scale(1.12);opacity:1}}@keyframes zzzFloat{0%,100%{transform:translateY(4px);opacity:.7}50%{transform:translateY(-12px);opacity:1}}@keyframes slowPulse{0%,100%{transform:scale(1);opacity:.65}50%{transform:scale(1.08);opacity:1}}
+/* 4.4 facial expression and subtle visual aging */
+.faceExpression{transform-origin:110px 82px;animation:face-pop .32s ease-out both}
+@keyframes face-pop{from{opacity:.15;transform:translateY(2px)}to{opacity:1;transform:translateY(0)}}
+.heroArt.tired svg{filter:saturate(.88)}
+.heroArt.aged svg{filter:saturate(.82) contrast(.98)}
+.heroArt.mood-happy svg{filter:saturate(1.08)}
+.heroArt.mood-low svg{filter:saturate(.78)}
+.branch-disabled{opacity:.55;filter:grayscale(.45)}
+
+/* LifePet 4.6 Character Creator */
+.creatorGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.creatorGrid label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#77718a;font-weight:700}
+.creatorGrid input,.creatorGrid select{width:100%;min-width:0;border:1px solid #e4def3;background:#fbfaff;border-radius:12px;padding:11px 9px;color:#342b48;font:inherit;font-size:14px;box-sizing:border-box}
+.creatorApply{width:100%;margin:4px 0 8px}
+#creatorFeedback{padding:7px 0}
+@media(max-width:360px){.creatorGrid{grid-template-columns:1fr}}
+/* LifePet 4.7 — dedicated hero creation / start screen */
+.app{display:none}
+.startScreen{min-height:100vh;padding:24px 16px 40px;background:radial-gradient(ellipse at top,#f0e9ff 0,#f8f6ff 46%,#f4f7fb 100%);}
+.startBrand{max-width:620px;margin:0 auto 20px;font-size:26px;font-weight:900;color:#6b4bd1;letter-spacing:-.5px}.startBrand span{display:block;font-size:13px;font-weight:600;color:#77718c;letter-spacing:0;margin-top:3px}
+.startCard{max-width:620px;margin:auto;background:#fff;border:1px solid #e8e1f8;border-radius:26px;padding:22px;box-shadow:0 16px 40px #66509b18}.startCard h1{font-size:25px;margin:0 0 8px;color:#31294a}.startCard>p{color:#77718c;line-height:1.5;margin:0 0 18px}.startScreen .panel{box-shadow:none;border:1px solid #eee8fb;margin:12px 0;padding:16px}.startScreen .creatorGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.startScreen .creatorApply{display:none}.startBtn{width:100%;margin-top:16px;padding:15px;font-size:16px}.startName{margin:12px 0}.startName label{display:block;font-size:13px;font-weight:700;color:#5d5573}.startName input{display:block;width:100%;margin-top:7px;padding:12px;border:1px solid #e2dced;border-radius:12px;font:inherit;box-sizing:border-box}
+@media(max-width:420px){.startCard{padding:16px;border-radius:20px}.startScreen .creatorGrid{grid-template-columns:1fr}.startBrand{font-size:24px}}
+
+/* LifePet 4.8 — polished illustrated game scene (2D SVG/CSS, not 3D) */
+:root{--ink:#302448;--violet:#7657d8;--lilac:#ebe4ff;--cream:#fffaf0;--mint:#e8f7ef}
+body{background:linear-gradient(180deg,#f0eaff 0%,#f8f5ff 35%,#f4f1fb 100%)}
+.app{padding-top:12px}
+header{position:sticky;top:0;z-index:10;background:#f6f2ffdc;backdrop-filter:blur(14px);border-radius:0 0 18px 18px;margin:0 -4px 10px;padding:10px 8px}
+.brand{font-size:29px;letter-spacing:-1.3px;background:linear-gradient(100deg,#6b4bd8,#ad6cda);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{min-height:360px;padding:15px 16px 21px;background:linear-gradient(180deg,#e9e2ff 0%,#c9bbf7 48%,#b5a4ec 100%);box-shadow:0 16px 32px #6b4bd82b;border:1px solid #ffffffa8}
+.hero:before{width:180px;height:180px;left:-42px;top:70px;background:#ffffff55}.hero:after{width:145px;height:145px;right:-34px;top:150px;background:#fff8}
+.heroTop{margin-bottom:5px}.worldTag{background:#ffffffb8;border:1px solid #fff;color:#6b55ad;letter-spacing:1.6px}.spark{font-size:20px;text-shadow:0 2px 6px #fff}
+.heroArt{height:215px;isolation:isolate}.heroArt:before{content:"";position:absolute;bottom:5px;width:210px;height:35px;border-radius:50%;background:#7156ae30;filter:blur(7px);z-index:-1}.heroArt:after{content:"";position:absolute;bottom:16px;width:250px;height:2px;border-radius:50%;background:#ffffff70;z-index:-1}
+.heroArt svg{height:215px;width:230px;filter:drop-shadow(0 13px 10px #60428a40)}
+.bubble{font-weight:650;color:#594879;border:1px solid #f4edff;box-shadow:0 6px 16px #60428a1c}.heroName{font-size:22px;letter-spacing:-.4px;color:#433265}.heroSub{font-size:12px;color:#695a92}
+.panel{border:1px solid #ffffffd9;box-shadow:0 7px 22px #4e3b7510;padding:18px 16px}.sectionTitle{color:#44345f;font-size:15px}.sectionTitle span{color:#9a8db5}
+.track{background:#eee9f8;height:10px;box-shadow:inset 0 1px 2px #33224a0b}.fill{box-shadow:0 1px 3px #ffffff80 inset}.action{background:linear-gradient(145deg,#f5f1ff,#ebe4ff);border:1px solid #e6dcff;box-shadow:0 3px 8px #7257a310;transition:transform .15s,box-shadow .15s}.action:active{box-shadow:0 1px 3px #7257a310}.action .emoji{filter:drop-shadow(0 2px 1px #fff)}
+.species{box-shadow:0 3px 10px #5e43b510}.species.selected{box-shadow:0 5px 13px #8768e82b}
+.primary{border:0;border-radius:16px;padding:15px 18px;background:linear-gradient(110deg,#7657d8,#a36bdc);color:white;font-weight:850;font-size:15px;box-shadow:0 7px 16px #7657d83b}
+.creatorCard{background:linear-gradient(150deg,#fff,#f8f3ff);border:1px solid #ece4ff}.creatorPreview{background:radial-gradient(circle at 50% 30%,#fff 0,#e9e0ff 45%,#d1c3fa 100%);border-radius:24px;min-height:220px;box-shadow:inset 0 0 0 1px #ffffffaa}.creatorPreview svg{filter:drop-shadow(0 12px 9px #60428a35)}
+.lifeStats>div,.dailyLoopGrid>div,.bioSummary>div{border:1px solid #eee7fb;background:linear-gradient(145deg,#fff,#f8f5ff);border-radius:15px;padding:12px}
+.lifeButtons button,.habitButtons button,.recoveryButtons button,.lifeChoiceButtons button{box-shadow:0 3px 9px #7657d810;border:1px solid #e9e0fb;transition:transform .15s}.lifeButtons button:active,.habitButtons button:active,.recoveryButtons button:active,.lifeChoiceButtons button:active{transform:scale(.98)}
+.events p,.milestone,.dailySummary,.lifeChoiceLog,.habitFeedback{border:1px solid #eee8f8;background:#faf8ff}
+footer{padding-bottom:10px}
+@media(min-width:480px){.heroArt svg{height:225px;width:245px}}
+
+/* 4.9: contextual props appear only while the matching action is active */
+.actionScene{position:absolute;inset:auto 5% 7%;height:72px;display:flex;align-items:center;justify-content:space-between;gap:8px;pointer-events:none;z-index:2;animation:scenePop .32s ease-out both}
+.sceneProp,.sceneCompanion{display:grid;place-items:center;width:62px;height:62px;border-radius:20px;background:rgba(255,255,255,.92);box-shadow:0 8px 18px rgba(48,38,77,.14);font-size:35px;animation:propFloat 2s ease-in-out infinite}
+.sceneCompanion{width:48px;height:48px;font-size:27px;animation-delay:.2s}
+.sceneCaption{max-width:125px;padding:8px 10px;border-radius:13px;background:rgba(255,255,255,.9);color:#4b4266;font-size:11px;font-weight:700;line-height:1.25;box-shadow:0 5px 14px rgba(48,38,77,.1)}
+.sleep-scene .sceneProp{transform:rotate(-5deg)}.workout-scene .sceneProp{animation:propBounce .65s ease-in-out infinite alternate}.drink-scene .sceneCompanion{animation:propBounce .45s ease-in-out infinite alternate}.party-scene .sceneCompanion,.play-scene .sceneCompanion{animation:propBounce .5s ease-in-out infinite alternate}
+@keyframes scenePop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes propFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}@keyframes propBounce{from{translate:0 0;rotate:-5deg}to{translate:0 -8px;rotate:5deg}}
+@media(prefers-reduced-motion:reduce){.actionScene,.sceneProp,.sceneCompanion{animation:none}}
+
+/* LifePet 4.10 — action-specific hero movement */
+.heroArt.anim-meal svg,.heroArt.anim-mealHealthy svg,.heroArt.anim-mealFast svg{transform-origin:50% 70%;animation:heroEat 1.05s ease-in-out 3}
+.heroArt.anim-drink svg{transform-origin:50% 65%;animation:heroDrink .85s ease-in-out 3}
+.heroArt.anim-sleep svg{transform-origin:50% 85%;animation:heroSleep 3.6s ease-in-out infinite}
+.heroArt.anim-exercise svg{transform-origin:50% 90%;animation:heroSquat .72s ease-in-out 5}
+.heroArt.anim-walk svg{transform-origin:50% 85%;animation:heroWalk .48s ease-in-out 6}
+.heroArt.anim-play svg,.heroArt.anim-party svg{transform-origin:50% 90%;animation:heroCelebrate .65s ease-in-out 4}
+.heroArt.anim-relax svg{transform-origin:50% 80%;animation:heroRelax 2.4s ease-in-out 2}
+.heroArt.anim-work svg{transform-origin:50% 75%;animation:heroWork .85s ease-in-out 4}
+.heroArt.anim-meal .sceneProp,.heroArt.anim-mealHealthy .sceneProp,.heroArt.anim-mealFast .sceneProp{animation:foodNudge .55s ease-in-out infinite alternate}
+.heroArt.anim-sleep .sceneProp{animation:pillowSettle 2.8s ease-in-out infinite}
+.heroArt.anim-work .sceneCompanion{animation:screenGlow 1.4s ease-in-out infinite}
+.heroArt.anim-exercise .sceneCompanion{animation:propBounce .4s ease-in-out infinite alternate}
+.heroArt.anim-walk .sceneCompanion{animation:walkProp .5s ease-in-out infinite alternate}
+.heroArt.anim-relax .sceneCompanion{animation:sofaSway 2s ease-in-out infinite}
+.heroArt.anim-party .sceneProp,.heroArt.anim-play .sceneProp{animation:partySpark .6s ease-in-out infinite alternate}
+@keyframes heroEat{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(4px) scale(.99)}65%{transform:translateY(-2px) scale(1.005)}}
+@keyframes heroDrink{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-5px) rotate(-3deg)}70%{transform:translateY(1px) rotate(2deg)}}
+@keyframes heroSleep{0%,100%{transform:translateY(5px) scale(.985)}50%{transform:translateY(1px) scale(1)}}
+@keyframes heroSquat{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(5px) scaleY(.94)}}
+@keyframes heroWalk{0%,100%{transform:translateX(-2px) translateY(0)}50%{transform:translateX(3px) translateY(-4px)}}
+@keyframes heroCelebrate{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-9px) rotate(-2deg)}70%{transform:translateY(-4px) rotate(2deg)}}
+@keyframes heroRelax{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(3px) rotate(1deg)}}
+@keyframes heroWork{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(2px) rotate(1deg)}70%{transform:translateY(-1px) rotate(-1deg)}}
+@keyframes foodNudge{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-5px) rotate(2deg)}}
+@keyframes pillowSettle{0%,100%{transform:translateY(1px) rotate(-4deg)}50%{transform:translateY(4px) rotate(0)}}
+@keyframes screenGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.2)}}
+@keyframes walkProp{from{transform:translateY(1px) rotate(-5deg)}to{transform:translateY(-5px) rotate(5deg)}}
+@keyframes sofaSway{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes partySpark{from{transform:translateY(0) scale(.95)}to{transform:translateY(-8px) scale(1.08)}}
+@media(prefers-reduced-motion:reduce){.heroArt.anim-meal svg,.heroArt.anim-mealHealthy svg,.heroArt.anim-mealFast svg,.heroArt.anim-drink svg,.heroArt.anim-sleep svg,.heroArt.anim-exercise svg,.heroArt.anim-walk svg,.heroArt.anim-play svg,.heroArt.anim-party svg,.heroArt.anim-relax svg,.heroArt.anim-work svg{animation:none}}
+
+/* LifePet 4.11 — segmented character motion (2D SVG rig scaffold) */
+.heroArt svg .heroHead,.heroArt svg .heroArm{transform-box:fill-box;transform-origin:center;transition:transform .35s ease}
+.heroArt svg .heroArmLeft{transform-origin:75% 15%}
+.heroArt svg .heroArmRight{transform-origin:25% 15%}
+.heroArt.anim-mealHealthy .heroHead,.heroArt.anim-mealFast .heroHead,.heroArt.anim-meal .heroHead{animation:head-bite 1.15s ease-in-out infinite}
+.heroArt.anim-mealHealthy .heroArmRight,.heroArt.anim-mealFast .heroArmRight,.heroArt.anim-meal .heroArmRight{animation:arm-feed 1.15s ease-in-out infinite}
+.heroArt.anim-drink .heroHead{animation:head-drink 1.4s ease-in-out infinite}
+.heroArt.anim-drink .heroArmRight{animation:arm-cup 1.4s ease-in-out infinite}
+.heroArt.anim-sleep .heroHead{animation:head-sleep 2.8s ease-in-out infinite}
+.heroArt.anim-sleep .heroArm{animation:arm-sleep 2.8s ease-in-out infinite}
+.heroArt.anim-exercise .heroArm{animation:arm-pump .72s ease-in-out infinite alternate}
+.heroArt.anim-exercise .heroHead{animation:head-effort .72s ease-in-out infinite alternate}
+.heroArt.anim-work .heroArmRight{animation:arm-type .55s ease-in-out infinite alternate}
+.heroArt.anim-work .heroHead{animation:head-focus 1.6s ease-in-out infinite}
+.heroArt.anim-play .heroArm{animation:arm-cheer .8s ease-in-out infinite alternate}
+.heroArt.anim-party .heroArm{animation:arm-cheer .65s ease-in-out infinite alternate}
+.heroArt.anim-walk .heroArm{animation:arm-walk .6s ease-in-out infinite alternate}
+.heroArt.anim-relax .heroArm{animation:arm-relax 2.2s ease-in-out infinite}
+.heroArt.anim-idle .heroHead{animation:head-idle 3.2s ease-in-out infinite}
+@keyframes head-bite{0%,100%{transform:rotate(0) translateY(0)}40%,65%{transform:rotate(9deg) translateY(5px)}}
+@keyframes arm-feed{0%,100%{transform:rotate(0)}45%,70%{transform:rotate(-38deg) translate(-5px,-7px)}}
+@keyframes head-drink{0%,30%,100%{transform:rotate(0)}55%,80%{transform:rotate(12deg) translateY(3px)}}
+@keyframes arm-cup{0%,25%,100%{transform:rotate(0)}55%,85%{transform:rotate(-48deg) translate(-7px,-9px)}}
+@keyframes head-sleep{0%,100%{transform:rotate(-3deg) translateY(2px)}50%{transform:rotate(3deg) translateY(4px)}}
+@keyframes arm-sleep{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-4deg)}}
+@keyframes arm-pump{from{transform:rotate(-22deg)}to{transform:rotate(26deg)}}
+@keyframes head-effort{from{transform:translateY(0)}to{transform:translateY(3px) rotate(3deg)}}
+@keyframes arm-type{from{transform:rotate(-4deg)}to{transform:rotate(16deg)}}
+@keyframes head-focus{0%,100%{transform:translateY(0)}50%{transform:translateY(2px)}}
+@keyframes arm-cheer{from{transform:rotate(-24deg)}to{transform:rotate(35deg)}}
+@keyframes arm-walk{from{transform:rotate(-18deg)}to{transform:rotate(20deg)}}
+@keyframes arm-relax{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg)}}
+@keyframes head-idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px) rotate(-1deg)}}
+@media(prefers-reduced-motion:reduce){.heroArt svg .heroHead,.heroArt svg .heroArm{animation:none!important;transition:none}}
+
+/* LifePet 4.12 — lower-body pose and gait animation */
+.heroArt svg .heroLeg,.heroArt svg .heroTorso{transform-box:fill-box;transform-origin:center;transition:transform .35s ease}
+.heroArt svg .heroLegLeft{transform-origin:75% 10%}
+.heroArt svg .heroLegRight{transform-origin:25% 10%}
+.heroArt.anim-walk svg .heroLegLeft{animation:leg-step .55s ease-in-out infinite alternate}
+.heroArt.anim-walk svg .heroLegRight{animation:leg-step-reverse .55s ease-in-out infinite alternate}
+.heroArt.anim-walk svg .heroTorso{animation:torso-walk .55s ease-in-out infinite alternate}
+.heroArt.anim-exercise svg .heroLeg{animation:leg-bounce .72s ease-in-out infinite alternate}
+.heroArt.anim-exercise svg .heroTorso{animation:torso-effort .72s ease-in-out infinite alternate}
+.heroArt.anim-play svg .heroLeg,.heroArt.anim-party svg .heroLeg{animation:leg-cheer .8s ease-in-out infinite alternate}
+.heroArt.anim-sleep svg .heroLeg{animation:leg-sleep 2.8s ease-in-out infinite}
+.heroArt.anim-relax svg .heroTorso{animation:torso-relax 2.2s ease-in-out infinite}
+.heroArt.anim-work svg .heroTorso{animation:torso-focus 1.6s ease-in-out infinite}
+.heroArt.anim-mealHealthy svg .heroTorso,.heroArt.anim-mealFast svg .heroTorso,.heroArt.anim-meal svg .heroTorso{animation:torso-meal 1.15s ease-in-out infinite}
+@keyframes leg-step{from{transform:rotate(-12deg) translateY(-1px)}to{transform:rotate(15deg) translateY(2px)}}
+@keyframes leg-step-reverse{from{transform:rotate(15deg) translateY(2px)}to{transform:rotate(-12deg) translateY(-1px)}}
+@keyframes torso-walk{from{transform:translateY(0) rotate(-1deg)}to{transform:translateY(-2px) rotate(1deg)}}
+@keyframes leg-bounce{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-4px) rotate(4deg)}}
+@keyframes torso-effort{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+@keyframes leg-cheer{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(-5px) rotate(5deg)}}
+@keyframes leg-sleep{0%,100%{transform:translateY(0)}50%{transform:translateY(1px)}}
+@keyframes torso-relax{0%,100%{transform:rotate(0)}50%{transform:rotate(1deg)}}
+@keyframes torso-focus{0%,100%{transform:translateY(0)}50%{transform:translateY(1px)}}
+@keyframes torso-meal{0%,100%{transform:translateY(0)}45%,70%{transform:translateY(2px)}}
+@media(prefers-reduced-motion:reduce){.heroArt svg .heroLeg,.heroArt svg .heroTorso{animation:none!important;transition:none}}
+
+/* LifePet 4.13 — pose transitions and in-room movement */
+.heroArt{position:relative;overflow:visible}
+.heroArt svg{transform-origin:50% 90%;transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .4s}
+.heroArt .actionScene{animation:scene-pop .35s cubic-bezier(.2,.8,.2,1) both}
+.heroArt.pose-transition svg{animation:hero-enter .52s cubic-bezier(.2,.8,.2,1) both}
+.heroArt.anim-mealHealthy svg,.heroArt.anim-mealFast svg,.heroArt.anim-meal svg{transform:translateX(-5px) scale(.98)}
+.heroArt.anim-drink svg{transform:translateX(5px) scale(.98)}
+.heroArt.anim-sleep svg{transform:translateY(7px) scale(.96);filter:saturate(.85)}
+.heroArt.anim-work svg{transform:translateX(9px) scale(.98)}
+.heroArt.anim-exercise svg{transform:translateY(-3px) scale(1.02)}
+.heroArt.anim-walk svg{animation:room-walk 1.8s ease-in-out infinite alternate}
+.heroArt.anim-play svg,.heroArt.anim-party svg{transform:translateX(0) scale(1.03)}
+.heroArt.anim-relax svg{transform:translateX(7px) scale(.98)}
+.heroArt.anim-idle svg{transform:translateX(0) scale(1)}
+.heroArt .sceneProp{animation:prop-arrive .35s ease-out both}
+.heroArt.anim-sleep .sceneProp{animation:bed-arrive .4s ease-out both}
+.heroArt.anim-work .sceneProp{animation:desk-arrive .4s ease-out both}
+@keyframes hero-enter{0%{opacity:.55;transform:translateY(12px) scale(.94)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes scene-pop{0%{opacity:0;transform:scale(.75)}100%{opacity:1;transform:scale(1)}}
+@keyframes room-walk{0%{transform:translateX(-12px) scale(.98)}100%{transform:translateX(12px) scale(1.02)}}
+@keyframes prop-arrive{0%{opacity:0;transform:translateY(8px) scale(.8)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes bed-arrive{0%{opacity:0;transform:translateX(-12px)}100%{opacity:1;transform:translateX(0)}}
+@keyframes desk-arrive{0%{opacity:0;transform:translateX(12px)}100%{opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.heroArt.pose-transition svg,.heroArt.anim-walk svg,.heroArt .actionScene,.heroArt .sceneProp{animation:none!important}.heroArt svg{transition:none!important}}
+
+/* LifePet 4.14 — cozy room interior and grounded action stage (2D CSS/SVG) */
+.hero{background:linear-gradient(180deg,#f8eaff 0%,#e6dcfa 58%,#d1c1ef 100%);}
+.heroArt.roomStage{height:220px;min-height:220px;isolation:isolate;overflow:visible;}
+.roomBackdrop{position:absolute;inset:-1px -16px 0;z-index:0;pointer-events:none;overflow:hidden;border-radius:0 0 22px 22px;background:linear-gradient(180deg,#f9e9dc 0%,#f3d9d2 68%,#d8b8b0 68%,#c9a69d 100%);}
+.roomBackdrop:before{content:"";position:absolute;left:0;right:0;top:0;height:68%;background:linear-gradient(90deg,#f5dcd5,#f9e9df 50%,#f0d7d0);}
+.roomBackdrop:after{content:"";position:absolute;left:0;right:0;top:68%;height:32%;background:repeating-linear-gradient(0deg,#c8a39b 0 2px,#d8b7ae 2px 29px);box-shadow:inset 0 9px 14px #9b777522;}
+.roomWindow{position:absolute;left:9%;top:16px;width:86px;height:78px;border:7px solid #fff9f3;border-radius:12px;background:linear-gradient(145deg,#b8e3f3,#d9f1f8 55%,#a7d6e8);box-shadow:0 5px 12px #9e6d6a22;z-index:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;overflow:hidden;}
+.roomWindow i{border:2px solid #fff9f3;display:block;background:linear-gradient(135deg,#d2f0d5,#9bd2c2);}
+.roomPlant{position:absolute;right:7%;top:69px;z-index:1;font-size:28px;filter:drop-shadow(0 3px 2px #76533a22);}
+.roomFrame{position:absolute;right:12%;top:17px;width:38px;height:38px;border:5px solid #fff9f3;border-radius:8px;background:#d9c8f2;color:#9878c9;display:grid;place-items:center;z-index:1;box-shadow:0 4px 8px #9e6d6a22;font-size:18px;}
+.roomFloor{position:absolute;left:0;right:0;bottom:0;height:32%;z-index:1;background:linear-gradient(180deg,#d9b8af88,#c5a09644);}
+.heroArt.roomStage>svg{z-index:3;align-self:center;transform:translateY(12px);}
+.heroArt.roomStage .sceneGlow{z-index:2;top:58%;width:180px;height:125px;background:radial-gradient(ellipse,#fff9 0,#fff3 50%,transparent 72%);}
+.heroArt.roomStage .actionScene{z-index:4;bottom:3%;}
+.heroArt.roomStage .reactionFX{z-index:5;}
+@media(max-width:380px){.roomWindow{width:70px;height:66px}.roomPlant{font-size:24px}.roomFrame{width:31px;height:31px}}
+
+/* LifePet 4.15 — hero approaches the action point in the room */
+.heroArt.roomStage{position:relative;display:flex;align-items:center;justify-content:center;}
+.heroArt.roomStage>svg{position:relative;z-index:3;transition:transform .65s cubic-bezier(.2,.8,.2,1);}
+.heroArt.roomStage.anim-mealHealthy>svg,.heroArt.roomStage.anim-mealFast>svg,.heroArt.roomStage.anim-meal>svg{transform:translate(-42px,12px) scale(.96);}
+.heroArt.roomStage.anim-drink>svg{transform:translate(-34px,12px) scale(.96);}
+.heroArt.roomStage.anim-sleep>svg{transform:translate(42px,19px) scale(.88);}
+.heroArt.roomStage.anim-work>svg{transform:translate(45px,12px) scale(.94);}
+.heroArt.roomStage.anim-exercise>svg{transform:translate(-2px,2px) scale(1.02);}
+.heroArt.roomStage.anim-walk>svg{animation:room-walk-15 1.8s ease-in-out infinite alternate;}
+.heroArt.roomStage.anim-play>svg,.heroArt.roomStage.anim-party>svg{transform:translate(0,0) scale(1.02);}
+.heroArt.roomStage.anim-relax>svg{transform:translate(42px,15px) scale(.91);}
+.heroArt.roomStage .actionScene{z-index:4;position:absolute;bottom:8%;}
+.heroArt.roomStage .meal-scene,.heroArt.roomStage .drink-scene{left:10%;}
+.heroArt.roomStage .bed-scene{right:7%;left:auto;bottom:4%;}
+.heroArt.roomStage .work-scene{right:8%;left:auto;bottom:9%;}
+.heroArt.roomStage .workout-scene{left:50%;transform:translateX(-50%);bottom:6%;}
+.heroArt.roomStage .walk-scene{left:50%;transform:translateX(-50%);bottom:7%;}
+.heroArt.roomStage .play-scene,.heroArt.roomStage .party-scene{left:50%;transform:translateX(-50%);bottom:7%;}
+.heroArt.roomStage .relax-scene{right:7%;left:auto;bottom:6%;}
+.heroArt.roomStage .sceneProp{font-size:30px;filter:drop-shadow(0 3px 3px #4c385522);}
+.heroArt.roomStage .sceneCompanion{font-size:21px;}
+@keyframes room-walk-15{0%{transform:translateX(-22px) translateY(12px) scale(.97)}100%{transform:translateX(22px) translateY(12px) scale(1.01)}}
+@media(prefers-reduced-motion:reduce){.heroArt.roomStage>svg{transition:none!important}.heroArt.roomStage.anim-walk>svg{animation:none!important}}
+
+/* LifePet 4.17: needs-driven state and action planning UI */
+.needsAlert{display:inline-flex;align-items:center;gap:6px;border-radius:12px;padding:7px 10px;background:#fff0d9;color:#87551c;font-size:12px;font-weight:700;margin:5px 4px 0 0}
+.action[disabled]{opacity:.42;filter:grayscale(.4);cursor:not-allowed;transform:none!important}
+.dailyLoopStatus.state-hungry{background:#fff0dc;color:#87551c}
+.dailyLoopStatus.state-thirsty{background:#e5f4ff;color:#27638b}
+.dailyLoopStatus.state-tired{background:#ece7ff;color:#5a478f}
+.dailyLoopStatus.state-stressed{background:#ffe5ed;color:#8b3e59}
+.dailyLoopStatus.state-balanced{background:#e4f7e9;color:#2d7145}
+.statePanel{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}
+.stateHint{font-size:12px;line-height:1.45;color:#726987;margin:6px 0 12px}
+
+/* LifePet 4.18 — personality evolution panel */
+.characterTraits{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.traitCard{padding:12px;border:1px solid #e8def3;border-radius:15px;background:#fffaff}.traitHead{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700}.traitTrack{height:8px;background:#eee6f5;border-radius:8px;overflow:hidden;margin:9px 0}.traitTrack i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#9b83d5,#e6a3bd);transition:width .4s}.traitCard small{font-size:11px;color:#81758d;line-height:1.35}.characterLog{font-size:12px;color:#756982;margin-top:8px}.characterLog p{margin:6px 0}@media(max-width:380px){.characterTraits{grid-template-columns:1fr}}
+
+/* LifePet 4.19 character consequences */
+.characterEffects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.characterEffects>div{background:var(--panel2,#f4f0ff);border-radius:14px;padding:12px}.characterEffects b,.characterEffects strong{display:block}.characterEffects strong{font-size:1.35rem;margin:5px 0}.characterEffects small{display:block;opacity:.72;min-height:30px}.characterEffects .traitTrack{height:7px;background:#d8d1e8;border-radius:9px;overflow:hidden;margin-top:8px}.characterEffects .traitTrack i{display:block;height:100%;background:linear-gradient(90deg,#7c6ce0,#5bbda6);border-radius:9px}.characterEvent{padding:9px 0;border-bottom:1px solid #e8e2f1;font-size:.92rem}
+@media(max-width:420px){.characterEffects{grid-template-columns:1fr}}
+
+
+/* LifePet Visual 5.1 — premium concept pass */
+:root{--lp-ink:#302747;--lp-violet:#7c5ce7;--lp-pink:#ff8db7;--lp-mint:#8bd8c2}
+body{background:radial-gradient(ellipse at 10% 0%,#fff5fb 0,transparent 42%),radial-gradient(ellipse at 100% 10%,#eeeaff 0,transparent 38%),#f7f5fc;color:var(--lp-ink)}
+.startScreen{background:linear-gradient(145deg,#f9e9ff 0%,#e9eaff 44%,#e5f8f2 100%);padding:22px 14px 40px}
+.startBrand{font-size:clamp(28px,6vw,42px);font-weight:950;letter-spacing:-1.5px;color:#4d3a80;text-shadow:0 3px 0 #fff8}
+.startBrand span{display:block;font-size:12px;letter-spacing:.2px;font-weight:650;margin-top:3px;color:#786a99}
+.startCard{max-width:760px;margin:20px auto;background:#ffffffd9;border:1px solid #fff;border-radius:30px;box-shadow:0 24px 70px #6552a31b;padding:clamp(16px,4vw,30px);backdrop-filter:blur(16px)}
+.startCard h1{font-size:clamp(25px,5vw,36px);line-height:1.12;letter-spacing:-1px;margin:5px 0 8px;color:#34234e}
+.startCard>p{color:#786b8d;line-height:1.5}
+.speciesPicker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.species{border:1px solid #e8def6!important;background:linear-gradient(180deg,#fff,#faf6ff)!important;border-radius:20px!important;padding:14px 6px!important;display:flex;flex-direction:column;gap:8px;align-items:center;font-size:clamp(22px,6vw,34px);box-shadow:0 5px 16px #4730640b;transition:.18s transform,.18s box-shadow}
+.species span{font-size:13px;font-weight:800;color:#5e4d7b}
+.species.selected{border:2px solid #9576ed!important;background:linear-gradient(180deg,#f2eaff,#fff)!important;box-shadow:0 9px 22px #8a64d52a;transform:translateY(-3px)}
+.panel{border:1px solid #eee8f7;box-shadow:0 8px 26px #4730640b;border-radius:22px;background:#fff}
+.primary{background:linear-gradient(135deg,#8866ee,#bd72d6)!important;box-shadow:0 9px 22px #9a6de52f;border-radius:16px!important;font-weight:850}
+.secondary{border-radius:14px!important;background:#f2edfc!important;color:#6b55a2!important;border:1px solid #e5dcf5!important}
+.creatorGrid{gap:12px}
+.creatorGrid label,.startName label{font-size:12px;color:#79688f;font-weight:750}
+input,select{border-radius:12px!important;border:1px solid #e8def4!important;background:#fff!important;padding:12px!important;color:#44365f!important}
+.app{max-width:760px}
+header{background:#ffffffc9;border:1px solid #fff;border-radius:18px;padding:12px 16px;box-shadow:0 7px 22px #4730640b;backdrop-filter:blur(12px)}
+.brand{font-size:25px;font-weight:950;letter-spacing:-1px;color:#6248a2}
+.hero{border-radius:28px!important;background:linear-gradient(155deg,#d9e8ff,#f2e4ff 53%,#dff8ef)!important;border:1px solid #fff!important;box-shadow:0 15px 40px #6c56a21c;overflow:hidden}
+.heroArt{filter:drop-shadow(0 10px 12px #59477720)}
+.roomBackdrop{background:linear-gradient(180deg,#f2eaff 0%,#e8f4ff 65%,#d8c7b9 65%,#d8c7b9 100%)!important;border-radius:24px;overflow:hidden}
+.roomWindow{border:8px solid #fff9;border-radius:14px;box-shadow:0 8px 20px #6552a321}
+.roomPlant{filter:drop-shadow(0 4px 4px #335c4420)}
+.heroName{font-weight:950;letter-spacing:-.7px;color:#3e2e5e}
+.bubble{border:1px solid #e8def8!important;background:#fff!important;border-radius:18px!important;box-shadow:0 5px 18px #49326a10}
+.emotionBadge{background:#fff8;border:1px solid #fff;border-radius:999px;color:#5d4b8b}
+.track,.miniTrack,.growthTrack{background:#eee9f6!important;border-radius:999px;overflow:hidden}
+.fill{border-radius:999px}
+.actions button{border:1px solid #e9e1f4!important;background:linear-gradient(180deg,#fff,#faf7ff)!important;border-radius:17px!important;box-shadow:0 5px 15px #513b6c0a;transition:transform .15s}
+.actions button:active{transform:scale(.97)}
+.milestones,.events,.lifeStats,.worldButtons{border-radius:16px}
+.sectionTitle{color:#493565;font-weight:900}
+.sectionTitle span{color:#9a8bb0;font-weight:650}
+footer{color:#8b7b9d}
+@media(min-width:700px){.hero{padding:24px}.roomStage{min-height:290px}.startCard{padding:30px}.species{min-height:112px}}
